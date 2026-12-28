@@ -25,7 +25,7 @@
 We record the elementary, exact M\"obius transformation
 $w(\rho) = (\rho - \tfrac{3}{2})/(\rho + \tfrac{1}{2})$ mapping the Riemann
 critical line $\operatorname{Re}(\rho) = \tfrac{1}{2}$ bijectively onto the
-unit circle $|w| = 1$, together with the real circle residual
+unit circle with the point $w=1$ removed, together with the real circle residual
 $R(\rho) = |w(\rho)|^2 - 1$. We prove that for every
 $\rho = \sigma + i\gamma \neq -\tfrac{1}{2}$, the sign of $R(\rho)$
 classifies $\sigma$ with zero ambiguity: $R(\rho) = 0 \iff \sigma = \tfrac{1}{2}$,
@@ -53,6 +53,13 @@ For $\rho \in \mathbb{C} \setminus \{-\tfrac{1}{2}\}$, define
                  {\left(\sigma + \tfrac{1}{2}\right)^2 + \gamma^2} - 1.
 \end{equation}
 \end{definition}
+
+For $|w|=1$ with $w\neq 1$, the inverse map is
+\[
+  \rho=\frac{\tfrac32+\tfrac12 w}{1-w},
+\]
+and it satisfies $\operatorname{Re}(\rho)=\tfrac12$. The omitted point
+$w=1$ corresponds to the point at infinity under the extended Möbius map.
 
 \section{Main Equivalence Theorem}
 \begin{theorem}[Exact Circle Residual Classification]
@@ -126,22 +133,20 @@ $R(\rho) > 0$ & Outside unit circle $|w| > 1$ ($\sigma < \tfrac{1}{2}$) \\
 \end{table}
 
 \section{Formal and Computational Artifacts}
-This submission bundle includes:
+The repository currently includes:
 \begin{enumerate}
-  \item \texttt{MobiusCircleEquivalence.lean}: machine-checkable Lean 4 proof of
+  \item \texttt{Mobius\_Circle\_Equivalence.lean}: machine-checkable Lean 4 proof of
         Theorem~1 (zero \texttt{sorry} placeholders).
   \item \texttt{verify\_mobius\_circle.py}: standalone Python 3 script implementing
-        both exact rational (\texttt{fractions.Fraction}) and numerical residual checks.
-  \item \texttt{SUBMISSION\_CHECKLIST.md} and \texttt{zenodo\_metadata.json}:
-        submission checklist covering arXiv, Zenodo, qualifying journals, and CMI rules.
+        exact rational and numerical residual checks. It does not evaluate $\zeta$.
 \end{enumerate}
 
 \section{Disclosure and Open-Proof Status}
-For completeness, note that following the November 2026 Lean-formalized
-announcement concerning the Riemann Hypothesis, the Clay Mathematics Institute
-(December 2026) reaffirmed that formal machine verification complements rather
-than replaces rigorous human understanding, peer-reviewed publication in a
-qualifying outlet, and the mandatory post-publication review period.
+The Lean and Python artifacts verify the algebraic circle reformulation and the
+residual classification. They do not formalize the Riemann zeta function or
+prove that its nontrivial zeros lie on the critical line. Any claim that the
+Riemann Hypothesis has been proved requires an additional argument establishing
+that implication for every nontrivial zero.
 
 \begin{thebibliography}{9}
 \bibitem{Edwards}
