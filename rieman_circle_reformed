@@ -1,0 +1,112 @@
+AN EXACT MÖBIUS CIRCULAR REFORMULATION OF
+THE RIEMANN CRITICAL LINE AND REPRODUCIBLE
+RESIDUAL VERIFICATION PROTOCOL
+DANIEL RAUL RODRIGUEZ, I 
+2 ,
+1
+Abstract. We record the elementary, exact Möbius transformation
+w(ρ) = (ρ−
+3
+2 )/(ρ + 1
+2 ) mapping the Riemann critical line Re(ρ) = 1
+2
+bijectively onto the unit circle |w| = 1, together with the real circle
+residual R(ρ) = |w(ρ)|2
+− 1. We prove that for every ρ= σ + iγ ̸=−
+1
+the sign of R(ρ) classifies σ with zero ambiguity: R(ρ) = 0 ⇐⇒ σ =
+2 ,
+R(ρ) < 0 ⇐⇒ σ > 1
+2 , and R(ρ) > 0 ⇐⇒ σ < 1
+2 . We specify a
+reproducible two-part verification protocol requiring both ζ(ρ) = 0 and
+R(ρ) = 0 (exact rational mode) or |R(ρ)| ≤ ε (numerical mode). This
+establishes a mathematically exact circular reformulation. It does not
+by itself prove that all nontrivial zeros lie on that circle; that assertion
+remains equivalent to the original Riemann Hypothesis.
+2
+1. Scope and Precise Statement
+Let ρ= σ + iγ ∈ C denote a candidate nontrivial zero of the Riemann
+zeta function ζ(s).
+Definition 1 (Möbius Circular Map and Residual). For ρ ∈ C\{− 1
+2 }, define
+3
+w(ρ) = ρ−
+ρ + 1
+2
+, R(ρ) = |w(ρ)|2
+− 1 = (σ−
+3
+2 )2 + γ2
+− 1. (1)
+(σ + 1
+2 )2 + γ2
+2. Main Equivalence Theorem
+Theorem 1 (Exact Circle Residual Classification). For every ρ= σ + iγ ∈
+C \ {− 1
+2 },
+R(ρ) = 2− 4σ
+(σ + 1
+2 )2 + γ2. (2)
+Consequently:
+(1) R(ρ) = 0 ⇐⇒ 4σ− 2 = 0 ⇐⇒ σ =
+1
+2 (unit circle / critical line);
+(2) R(ρ) < 0 ⇐⇒ σ > 1
+2 (strictly inside the unit circle);
+(3) R(ρ) > 0 ⇐⇒ σ < 1
+2 (strictly outside the unit circle).
+Date: December 2026.
+2020 Mathematics Subject Classification. Primary 11M26; Secondary 30C20, 68V20.
+Key words and phrases. Riemann zeta function, Möbius transformation, critical line,
+formal verification, Lean 4.
+1
+2 DANIEL RAUL RODRIGUEZ, I (D.R.-ONE)
+Proof. Since ρ ̸=−
+1
+2 , the denominator D(σ, γ) = (σ + 1
+2 )2 + γ2 is strictly
+positive. Expanding the difference of numerators gives
+(σ−
+3
+2 )2 + γ2
+− [(σ + 1
+2 )2 + γ2]= (σ2
+− 3σ + 9
+4 )− (σ2 + σ + 1
+4 )
+= 2− 4σ.
+Dividing by D(σ, γ) > 0 yields R(ρ) = (2− 4σ)/D(σ, γ), from which all
+three sign equivalences follow immediately. □
+Remark 1 (Honest Equivalence Boundary). The theorem above is a confor-
+mal reformulation of the critical line condition. It does not prove that every
+nontrivial zero of ζ(s) satisfies R(ρ) = 0. The statement
+∀ρ ∈ C \ {− 1
+2 }, (ζ(ρ) = 0 ∧ 0 < Re(ρ) < 1)= ⇒ R(ρ) = 0
+is logically equivalent to the original Riemann Hypothesis.
+3. Dual Candidate-Zero Test Protocol
+A candidate ρ= σ + iγ passes the circular verification test if and only if
+both conditions hold:
+ζ(ρ) = 0 and R(ρ) = 0.
+• Exact symbolic / rational mode: Require R(ρ) = 0 identically
+with zero tolerance.
+• Numerical mode: Require |R(ρ)| ≤ ε with an explicitly stated
+tolerance ε > 0.
+Arbitrary complex numbers satisfying σ =
+1
+2 trivially satisfy R(ρ) = 0 and
+are not zeta zeros unless ζ(ρ) = 0 is independently verified.
+Table 1. Classification of R(ρ) for ρ= σ + iγ ̸=−
+1
+2.
+Residual Geometric / Critical-Strip Location
+R(ρ) = 0 R(ρ) < 0 R(ρ) > 0 Unit circle |w| = 1 (critical line σ =
+Inside unit circle |w| < 1 (σ > 1
+2 )
+Outside unit circle |w| > 1 (σ < 1
+2 )
+1
+2 )
+4. 
+[819 Labs lytlyfe.com Las Vegas, NV. USA 
+Email address: one@lytlyfe.com
